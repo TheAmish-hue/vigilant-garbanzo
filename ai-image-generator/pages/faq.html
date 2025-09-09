@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - ImaginAI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/main.css">
+    <style>
+        .faq-container {
+            background: rgba(30, 30, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: rgba(30, 30, 46, 0.5);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background: rgba(138, 43, 226, 0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: rgba(138, 43, 226, 0.2);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 20px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            background: rgba(30, 30, 46, 0.7);
+            color: var(--light);
+            font-size: 1rem;
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .support-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cookie Consent Dialog -->
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3>We use cookies</h3>
+                <p>We use cookies to improve your experience and for marketing. By continuing to browse, you agree to our Cookie Policy.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject-btn" id="rejectCookies">Reject All</button>
+                <button class="cookie-btn accept-btn" id="acceptCookies">Accept All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <i class="fas fa-robot"></i>
+                    Imagin<span>AI</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../index.html#app">Generator</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="faq.html" class="active">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- FAQ Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Frequently Asked <span>Questions</span></h1>
+            <p>Find answers to common questions about ImaginAI and how to get the most out of our AI image generator.</p>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="app-section">
+        <div class="container">
+            <div class="faq-container">
+                <h2 class="section-title">Common <span>Questions</span></h2>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="Search for questions...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What is ImaginAI and how does it work?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ImaginAI is an advanced AI-powered image generator that transforms your photos based on text prompts. It uses cutting-edge machine learning models to understand your description and apply creative transformations to your images. Simply upload a photo, describe what you want to do with it, and our AI will generate a new version based on your instructions.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Is there a limit to how many images I can generate?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our free plan includes up to 10 image generations per day. For unlimited generations and access to premium features, you can upgrade to our Pro plan which offers unlimited generations, faster processing, and higher resolution outputs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What image formats are supported?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>ImaginAI supports all common image formats including JPG, PNG, WebP, and HEIC. The output images are delivered in high-quality PNG format to preserve image quality. Maximum file size for uploads is 10MB.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How long does it take to generate an image?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Generation time varies based on server load and complexity of the request. Simple transformations typically take 10-30 seconds, while more complex generations can take up to 2 minutes. Pro users enjoy priority processing with faster generation times.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can I use the generated images commercially?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, you retain full rights to images you generate with ImaginAI. You can use them for personal and commercial projects. However, you may not resell or redistribute the service itself, or use generated images for illegal purposes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What happens to my uploaded images?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Your privacy is important to us. Uploaded images are processed temporarily to generate your requested transformations and are not stored on our servers for longer than 24 hours. We do not use your images to train our models without explicit permission.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How can I get better results from the AI?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>For best results, provide clear and specific prompts. Instead of "make it better," try descriptions like "enhance the colors and contrast, remove background noise, and sharpen details." Experiment with different prompt styles and use descriptive adjectives. The more detailed your instructions, the better the AI can understand your vision.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you offer API access for developers?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we offer API access for developers and businesses. Our API documentation is available for registered developers. Please contact our sales team for pricing and access details for commercial API usage.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="support-section">
+                    <h3>Still have questions?</h3>
+                    <p>Can't find the answer you're looking for? Please reach out to our friendly support team.</p>
+                    <a href="contact.html" class="cta-button">Contact Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ImaginAI</h3>
+                    <p>Unleash the potential of your images with our powerful AI technology.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="../index.html#app">Generator</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ImaginAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../scripts/main.js"></script>
+    <script>
+        // FAQ accordion functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    item.classList.add('active'); // Expand matching items
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html> 

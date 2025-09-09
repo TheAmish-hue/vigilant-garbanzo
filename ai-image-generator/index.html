@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImaginAI - AI Image Potential Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+    <!-- Add this API status indicator -->
+    <div class="api-status" id="apiStatus" style="text-align: center; margin: 10px 0; font-size: 0.9rem; color: #B8B8D0;">
+        API Status: <span style="color: var(--warning)">Testing Connection...</span>
+    </div>
+    
+    <div class="free-tier-notice" style="background: rgba(255, 187, 51, 0.1); border-left: 4px solid var(--warning); padding: 10px 15px; border-radius: 5px; margin: 15px 0; font-size: 0.9rem;">
+        <i class="fas fa-info-circle"></i> Using Stability AI - generation may take 15-30 seconds
+    </div>
+    
+    <!-- The rest of your existing code -->
+    <!-- Cookie Consent Dialog -->
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-content">
+            <div class="cookie-text">
+                <h3>We use cookies</h3>
+                <p>We use cookies to improve your experience and for marketing. By continuing to browse, you agree to our Cookie Policy.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject-btn" id="rejectCookies">Reject All</button>
+                <button class="cookie-btn accept-btn" id="acceptCookies">Accept All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <i class="fas fa-robot"></i>
+                    Imagin<span>AI</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#app">Generator</a></li>
+                    <li><a href="pages/about.html">About Us</a></li>
+                    <li><a href="pages/faq.html">FAQ</a></li>
+                    <li><a href="pages/contact.html">Contact</a></li>
+                </ul>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Unlock Your Image's <span>Potential</span></h1>
+            <p>Transform your photos with the power of AI. Upload any image and watch as our AI reveals its hidden potential with stunning enhancements and creative transformations.</p>
+            <a href="#app" class="cta-button">Try It Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Main App Section -->
+    <section class="app-section" id="app">
+        <div class="container">
+            <h2 class="section-title">AI Image <span>Generator</span></h2>
+            
+            <div class="app-container">
+                <div class="upload-container" id="uploadContainer">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p class="upload-text">Drag & drop your image here or click to browse</p>
+                    <button class="upload-btn" id="uploadBtn">Select Image</button>
+                    <input type="file" id="fileInput" accept="image/*" hidden>
+                </div>
+                
+                <div class="image-preview" id="imagePreview">
+                    <div class="preview-box">
+                        <img src="assets/images/placeholder.jpg" alt="Preview" id="previewImage">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="promptInput"><i class="fas fa-magic"></i> What would you like to do with this image?</label>
+                    <textarea 
+                        id="promptInput" 
+                        class="prompt-input" 
+                        placeholder="Example: Transform this into a cyberpunk style, make it look like a painting, enhance the colors, etc."
+                    ></textarea>
+                </div>
+                
+                <button class="generate-btn" id="generateBtn">
+                    <i class="fas fa-wand-magic-sparkles"></i> Generate AI Potential
+                </button>
+                
+                <div class="result-container" id="resultContainer">
+                    <h3 class="result-title">AI Enhanced Result</h3>
+                    <div class="result-image">
+                        <img src="assets/images/placeholder.jpg" alt="AI Result" id="resultImage">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="changesInput"><i class="fas fa-edit"></i> Want to make changes? Describe them below:</label>
+                        <textarea 
+                            id="changesInput" 
+                            class="prompt-input" 
+                            placeholder="Example: Make the sky more blue, add more contrast, remove the background, etc."
+                        ></textarea>
+                    </div>
+                    
+                    <button class="generate-btn" id="applyChangesBtn">
+                        <i class="fas fa-sync-alt"></i> Apply Changes
+                    </button>
+                    
+                    <div class="download-section">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <button class="download-btn" id="downloadBtn">
+                            <i class="fas fa-download"></i> Download Enhanced Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ImaginAI</h3>
+                    <p>Unleash the potential of your images with our powerful AI technology.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#app">Generator</a></li>
+                        <li><a href="pages/about.html">About Us</a></li>
+                        <li><a href="pages/faq.html">FAQ</a></li>
+                        <li><a href="pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="pages/disclaimer.html">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ImaginAI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="scripts/huggingface-api.js"></script>
+</body>
+</html> 
